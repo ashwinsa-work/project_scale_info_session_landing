@@ -5,3 +5,4 @@ dist.old
 *.local
 .DS_Store
 site-settings.json
+environment.json

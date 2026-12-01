@@ -1,6 +1,6 @@
 // Copies a finished build (dist/) into a folder a static host serves as-is,
 // such as the root of a GitHub Pages branch: index.html and assets/ are
-// replaced, site-settings.json there is left alone.
+// replaced, site-settings.json and environment.json there are left alone.
 //   node scripts/release.mjs <site folder>
 import { cpSync, existsSync, rmSync } from "node:fs";
 import { join, resolve } from "node:path";

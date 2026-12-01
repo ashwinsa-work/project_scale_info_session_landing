@@ -1,10 +1,4 @@
 {
-  "crmFormUrl": "https://qa.microcrm.grx10.com/api/v1/integrations/webhook/web-form/d279172e-97d9-4af8-9178-c29bdc0c50a6",
-  "turnstileSiteKey": "0x4AAAAAAGYboPu56GxJGhfm",
-  "activateUrl": "",
-  "ga4MeasurementId": "",
-  "coursesUrl": "https://www.futureskillsprime.in/info/explore-adobe-courses/",
-  "foundationCourseUrl": "https://www.futureskillsprime.in/journey/adobe-creativity-and-genai/",
   "sessions": [
     "Tue 1 Dec, 5:00 PM",
     "Thu 3 Dec, 5:00 PM",
@@ -16,5 +10,8 @@
     "3rd year",
     "4th year",
     "Postgraduate"
-  ]
+  ],
+  "activateUrl": "",
+  "coursesUrl": "https://www.futureskillsprime.in/info/explore-adobe-courses/",
+  "foundationCourseUrl": "https://www.futureskillsprime.in/journey/adobe-creativity-and-genai/"
 }

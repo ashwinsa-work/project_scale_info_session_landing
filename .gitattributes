@@ -1,0 +1,4 @@
+# Each branch keeps its own environment.json (CRM address, Turnstile key, GA4
+# ID). A command-line merge keeps the current branch's copy once this driver
+# is enabled in a clone: git config merge.ours.driver true
+environment.json merge=ours

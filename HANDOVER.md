@@ -19,25 +19,33 @@ can be cached for a year.
 
 To publish into a folder that is served as-is (for example the root of a GitHub
 Pages branch), run `npm run release -- <folder>`: it builds, then replaces
-`index.html` and `assets/` there and leaves `site-settings.json` alone.
+`index.html` and `assets/` there and leaves `site-settings.json` and `environment.json` alone.
 
 ## Settings
 
-Edit `site-settings.json` (next to `index.html`) and push. The page reads it
-each time it loads, so the change is live without a rebuild. All values are
-public.
+Two files sit next to `index.html`. The page reads both each time it loads,
+so a change is live without a rebuild. All values are public.
+
+`site-settings.json`: what the page offers. The same on every branch: edit it
+on `dev`, then merge to `main`.
+
+| Setting | Value |
+|---|---|
+| `sessions` | The info-session slots offered, in order, exactly as they should read |
+| `years` | The year-of-study choices |
+| `activateUrl` | Where **Activate now** goes. Empty hides the button |
+| `coursesUrl`, `foundationCourseUrl` | The course links on the page |
+
+The chosen slot and year are saved on the lead as written here.
+
+`environment.json`: where this copy of the page sends bookings. Each branch
+keeps its own; it is never merged (`.gitattributes` marks it `merge=ours`).
 
 | Setting | Value |
 |---|---|
 | `crmFormUrl` | The CRM website form URL bookings are sent to. Empty shows the form as unavailable |
 | `turnstileSiteKey` | Cloudflare Turnstile site key. Empty shows no check |
-| `activateUrl` | Where **Activate now** goes. Empty hides the button |
 | `ga4MeasurementId` | Google Analytics 4 measurement ID. Empty loads no analytics |
-| `coursesUrl`, `foundationCourseUrl` | The course links on the page |
-| `sessions` | The info-session slots offered, in order, exactly as they should read |
-| `years` | The year-of-study choices |
-
-The chosen slot and year are saved on the lead as written here.
 
 On the CRM side, the form must list the page's web address exactly as the
 browser sends it (scheme and host, for example `https://www.example.com`), and
