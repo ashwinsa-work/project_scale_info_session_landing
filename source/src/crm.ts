@@ -6,7 +6,6 @@ import type { Attribution } from "./tracking";
 export interface Booking {
   full_name: string;
   email: string;
-  consent: boolean;
   attributes: Record<string, string>;
   website: string;
   captcha: string | null;

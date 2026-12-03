@@ -1,7 +1,7 @@
 // Every customer-facing word on the page, from the approved copy. The session
 // and year choices are in site-settings.json.
 
-export const HEADER = { brand: ["Adobe", "Project Scale"], cta: "Book an info session" };
+export const HEADER = { brand: "Adobe", cta: "Book an info session" };
 
 export const HERO = {
   eyebrow: "Free for students of eligible Indian colleges",
@@ -14,8 +14,7 @@ export const HERO = {
 
 export const INCLUDED = {
   eyebrow: "What’s included",
-  title: "Software, certification and a student engagement",
-  lead: "Three things come with your free access, so you learn the tools, prove the skills and keep building.",
+  title: "Software, certification and student engagement",
   software: {
     eyebrow: "Software",
     title: "Full Creative Cloud Pro suite, free institution-wide",
@@ -24,7 +23,8 @@ export const INCLUDED = {
       "Adobe Firefly generative AI (standard + 25 premium credits/month)",
       "100GB cloud storage for every licensed user.",
     ],
-    apps: ["Acrobat", "Photoshop", "Premiere Pro", "Express", "Illustrator", "and more"],
+    apps: ["Acrobat", "Photoshop", "Premiere Pro", "Express", "Illustrator"],
+    more: "and more",
   },
   certification: {
     eyebrow: "Certification",
@@ -35,8 +35,14 @@ export const INCLUDED = {
   },
   engagement: {
     eyebrow: "Student engagement",
-    title: "Workshops, community and opportunities",
-    body: "Live Training sessions, workshops and events, a student community, virtual internships and hackathons",
+    title: "Learning beyond the classroom",
+    points: [
+      "Career-ready skills, from learning to portfolio",
+      "Internships and projects",
+      "Workshops",
+      "Deep product trainings by industry experts",
+      "Free hands-on tutorials and digital badges via Adobe Learn",
+    ],
   },
 };
 
@@ -44,17 +50,53 @@ export const PROGRAM = {
   eyebrow: "Beyond the software",
   title: "A program that keeps going",
   lead: "A curated calendar runs through the year so you keep learning and have things to put in your portfolio.",
+  unlocks: "Unlocks",
   items: [
-    { when: "Month 1", title: "Learn the basics.", body: "Activation, onboarding and Adobe-led training." },
+    {
+      when: "Month 1",
+      title: "Activate",
+      steps: [
+        {
+          title: "Attend the info session",
+          body: "Learn how to activate and use the tools",
+          link: { label: "Activation page", to: "activateUrl" as const },
+        },
+        {
+          title: "Complete one FSP course",
+          body: "NASSCOM FutureSkills Prime Foundation course",
+          link: { label: "Foundation course on FSP", to: "foundationCourseUrl" as const },
+        },
+      ],
+      unlocks: "Digital badges and a joint certification",
+    },
     {
       when: "Month 2",
-      title: "Get certified.",
-      body: "Certification and your first portfolio project.",
-      link: { label: "Suggested course to start with - foundation", to: "foundationCourseUrl" as const },
+      title: "Apply",
+      steps: [
+        {
+          title: "Complete a live project",
+          link: { label: "Project link", to: "liveProjectsUrl" as const, pending: "Project link: Coming Soon" },
+        },
+      ],
+      unlocks: "A project completion certificate",
     },
-    { when: "Every month", title: "Workshops and events.", body: "Live sessions and community meetups, on campus and online." },
-    { when: "Every quarter", title: "Internships and hackathons.", body: "Virtual internship openings and creative hackathons." },
+    {
+      when: "Every month",
+      title: "Grow",
+      steps: [
+        { title: "Live training", body: "Skilling sessions and expert webinars" },
+        { title: "Activities", body: "Workshops, events and tasks" },
+      ],
+      unlocks: "Hands-on skills from experts",
+    },
+    {
+      when: "Every quarter",
+      title: "Compete",
+      steps: [{ title: "Hackathon", body: "Online events and hackathons" }],
+      unlocks: "Peer challenge and recognition",
+    },
   ],
+  footnote: "This is a suggested path, not a mandatory one. Students can take this journey at their own pace.",
 };
 
 export const FIRST_DAYS = {
@@ -99,8 +141,9 @@ export const BOOKING = {
     year: "Year of study",
     session: "Choose a session (IST, online)",
   },
-  consent: "I am 18+ and I am giving consent to reminders on email.",
   submit: "Reserve my seat",
-  confirmation: "You are booked in. We will email you the joining link before the session.",
+  confirmation: "Your slot is reserved. You will receive the joining link over email.",
   error: "Something went wrong. Please try again.",
 };
+
+export const FOOTER = { copyright: "Copyright © 2026 Adobe. All rights reserved." };

@@ -1,5 +1,5 @@
 // Cloudflare Turnstile on the booking form, with the site key from
-// site-settings.json. No site key: no widget and no token.
+// environment.json. No site key: no widget and no token.
 import { useEffect, useRef, useState } from "react";
 
 const SCRIPT = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
@@ -7,6 +7,7 @@ const SCRIPT = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=exp
 interface TurnstileApi {
   render(el: HTMLElement, opts: Record<string, unknown>): string;
   reset(id?: string): void;
+  remove(id: string): void;
 }
 
 declare global {
@@ -46,6 +47,10 @@ export function useTurnstile(siteKey: string | null) {
         widget.current = api.render(box.current, {
           sitekey: siteKey,
           theme: "dark",
+          size: "flexible",
+          // Shown only when Cloudflare needs the student to click; otherwise
+          // the check runs out of sight.
+          appearance: "interaction-only",
           callback: (t: string) => setToken(t),
           "expired-callback": () => setToken(null),
           "error-callback": () => setToken(null),
@@ -54,6 +59,9 @@ export function useTurnstile(siteKey: string | null) {
       .catch(() => setToken(null));
     return () => {
       cancelled = true;
+      // The form left the page (booked): drop its widget with it.
+      if (widget.current) window.turnstile?.remove(widget.current);
+      widget.current = null;
     };
   }, [siteKey]);
 

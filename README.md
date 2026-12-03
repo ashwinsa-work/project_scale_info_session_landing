@@ -9,23 +9,24 @@ receives it; there is no server.
 
 | Path | |
 |---|---|
-| `site-settings.json` | What the page offers: slots, year choices, links. The same on every branch |
-| `environment.json` | Where this branch's page sends bookings: CRM address, Turnstile key, GA4 ID. One per branch |
+| `site-settings.json` | What the page offers: year choices, links, pictures. The same on every branch |
+| `environment.json` | Where this branch's page sends bookings and asks for session availability: CRM address, Turnstile key, GA4 ID, availability URL. One per branch |
 | `index.html`, `assets/` | The built page, served as-is by GitHub Pages |
-| `source/` | The page's source (React + Vite + Tailwind) |
+| `source/` | The page's source (React + Vite + Tailwind), refreshed with each release |
 | `HANDOVER.md` | Hosting, Content Security Policy and the booking post |
 
-Both settings files are read when the page loads: edit, push, and the change
+Sessions run Monday to Friday at 5:00 PM India time; the schedule is `source/src/schedule.json`, built into the page. Both settings files are read when the page loads: edit, push, and the change
 is live on the next page load, with no build.
 
 ### `site-settings.json`
 
 | Setting | |
 |---|---|
-| `sessions` | The info-session slots offered, in order, exactly as they should read |
 | `years` | The year-of-study choices |
 | `activateUrl` | Where **Activate now** goes. Empty hides the button |
 | `coursesUrl`, `foundationCourseUrl` | The course links on the page |
+| `liveProjectsUrl` | Month 2's live projects link. Empty shows "Project link: Coming Soon" |
+| `logo`, `heroImage`, `heroImageAlt`, `appIcons` | Replace the built-in logo, banner picture and app icons with files next to `index.html`. Empty uses the built-in ones |
 
 ### `environment.json`
 
@@ -34,6 +35,7 @@ is live on the next page load, with no build.
 | `crmFormUrl` | Where bookings are sent |
 | `turnstileSiteKey` | Cloudflare Turnstile site key. Empty shows no check |
 | `ga4MeasurementId` | Google Analytics 4 measurement ID. Empty loads no analytics |
+| `availabilityUrl` | The calendar web app the page asks which sessions are full; the form lists the next three with a seat. Empty lists the next three without asking |
 
 ## Branches
 

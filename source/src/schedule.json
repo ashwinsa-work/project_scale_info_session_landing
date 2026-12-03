@@ -1,0 +1,12 @@
+{
+  "weekdays": [
+    "Mon",
+    "Tue",
+    "Wed",
+    "Thu",
+    "Fri"
+  ],
+  "time": "5:00 PM",
+  "from": "2026-12-04",
+  "show": 3
+}

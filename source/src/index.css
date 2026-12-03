@@ -1,18 +1,18 @@
 @import "tailwindcss";
 
-/* Colours from the reference layout; replaced by Adobe's brand values once the
-   brand guidelines arrive. */
+/* Adobe Red (#eb1000) is the wordmark's own colour, from the supplied RGB
+   wordmark; the rest are neutrals. Buttons are ink black on the page, white
+   on the dark booking panel. */
 @theme {
-  --color-ink: #1c1d3a;
-  --color-muted: #555770;
-  --color-paper: #f8f8fc;
-  --color-line: #e6e6ef;
-  --color-brand: #d9403b;
-  --color-brand-dark: #b8322e;
-  --color-violet: #7a5cff;
-  --color-teal: #14a596;
-  --color-amber: #f2a124;
-  --color-rose: #ff5c8a;
+  --color-ink: #1b1b1b;
+  --color-muted: #5c5c5c;
+  --color-paper: #ffffff;
+  --color-line: #e1e1e1;
+  --color-brand: #eb1000;
+  --color-brand-dark: #c20d00;
+  --color-sun: #ffce00;
+  --color-action: #1b1b1b;
+  --color-action-dark: #000000;
 
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
@@ -23,4 +23,14 @@ html {
 
 body {
   @apply bg-paper font-sans text-ink antialiased;
+}
+
+/* Printed, the page keeps its colours and backgrounds. Browsers leave them
+   out unless asked, which printed the red banner white and its white
+   headline and buttons as faint grey. */
+@media print {
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
 }
