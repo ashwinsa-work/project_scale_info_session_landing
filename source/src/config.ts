@@ -29,6 +29,9 @@ export interface SiteSettings {
   sessions: string[];
   /** The year-of-study choices. */
   years: string[];
+  /** Email domains students use; an address one or two letters off one of
+   *  them is offered corrected before it is sent (src/email.ts). */
+  emailDomains: string[];
   /** Where "Activate now" sends the student; empty hides the button. */
   activateUrl: string;
   coursesUrl: string;
@@ -81,6 +84,7 @@ const TEXT_KEYS = [
 export const settings: Settings = {
   sessions: [],
   years: [],
+  emailDomains: [],
   activateUrl: "",
   coursesUrl: "",
   foundationCourseUrl: "",
@@ -186,5 +190,6 @@ export async function loadSettings(): Promise<void> {
   fullSessions = await readFullSessions(settings.availabilityUrl);
   settings.sessions = openSessions(new Date());
   settings.years = textList(raw.years);
+  settings.emailDomains = textList(raw.emailDomains).map((d) => d.toLowerCase());
   settings.appIcons = textMap(raw.appIcons);
 }

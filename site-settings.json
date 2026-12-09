@@ -6,6 +6,16 @@
     "4th year",
     "Postgraduate"
   ],
+  "emailDomains": [
+    "gmail.com",
+    "yahoo.com",
+    "yahoo.co.in",
+    "outlook.com",
+    "hotmail.com",
+    "icloud.com",
+    "rediffmail.com",
+    "indirauniversity.edu.in"
+  ],
   "activateUrl": "https://www.adobe.com/in/education/roc/students/india-higher-education.html?sdid=VTC5JQJ6&mv=affiliate",
   "coursesUrl": "https://www.futureskillsprime.in/info/explore-adobe-courses/",
   "foundationCourseUrl": "https://www.futureskillsprime.in/journey/adobe-creativity-and-genai/"

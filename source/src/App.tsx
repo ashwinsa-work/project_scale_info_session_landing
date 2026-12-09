@@ -4,6 +4,7 @@ import { BOOKING, FIRST_DAYS, FOOTER, HEADER, HERO, INCLUDED, PROGRAM } from "./
 import { track } from "./analytics";
 import { openSessions, settings } from "./config";
 import { bookingBody, submitBooking } from "./crm";
+import { cleanEmail, suggestEmail, takesMail } from "./email";
 import { attribution } from "./tracking";
 import { useTurnstile } from "./turnstile";
 import adobeLogo from "./assets/adobe-logo.png";
@@ -309,6 +310,12 @@ function text(data: FormData, name: string): string {
 function Booking() {
   const [status, setStatus] = useState<Status>("idle");
   const [sessions, setSessions] = useState(settings.sessions);
+  const [email, setEmail] = useState("");
+  // The address a suggestion was offered for: sending it unchanged again
+  // keeps it as typed.
+  const [offeredFor, setOfferedFor] = useState("");
+  const [noMail, setNoMail] = useState(false);
+  const suggestion = offeredFor && offeredFor === cleanEmail(email) ? suggestEmail(offeredFor, settings.emailDomains) : null;
   // A session leaves the list when it starts, even on a page left open.
   useEffect(() => {
     const timer = setInterval(() => setSessions(openSessions(new Date())), 60000);
@@ -322,11 +329,21 @@ function Booking() {
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
+    const address = cleanEmail(email);
+    if (address !== offeredFor && suggestEmail(address, settings.emailDomains)) {
+      setOfferedFor(address);
+      return;
+    }
     setStatus("sending");
+    if (!(await takesMail(address))) {
+      setNoMail(true);
+      setStatus("idle");
+      return;
+    }
     const body = bookingBody(
       {
         full_name: text(data, "full_name"),
-        email: text(data, "email"),
+        email: address,
         attributes: {
           [FIELD_KEYS.college]: text(data, FIELD_KEYS.college),
           [FIELD_KEYS.year]: text(data, FIELD_KEYS.year),
@@ -375,8 +392,43 @@ function Booking() {
               </label>
               <label className="block text-sm font-bold">
                 {BOOKING.fields.email}
-                <input name="email" type="email" required maxLength={200} autoComplete="email" className={inputClass} />
+                <input
+                name="email"
+                type="email"
+                required
+                maxLength={200}
+                autoComplete="email"
+                value={email}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  setNoMail(false);
+                }}
+                onBlur={() => {
+                  const address = cleanEmail(email);
+                  if (suggestEmail(address, settings.emailDomains)) setOfferedFor(address);
+                }}
+                aria-describedby="email-check"
+                className={inputClass}
+              />
               </label>
+              <div id="email-check" aria-live="polite">
+                {suggestion && (
+                  <p className="text-sm font-bold text-white">
+                    {BOOKING.emailSuggestion(suggestion)}{" "}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setEmail(suggestion);
+                        setOfferedFor("");
+                      }}
+                      className="underline underline-offset-2"
+                    >
+                      {BOOKING.emailUseSuggestion}
+                    </button>
+                  </p>
+                )}
+                {noMail && <p className="text-sm font-bold text-white">{BOOKING.emailNoMail}</p>}
+              </div>
               <label className="block text-sm font-bold">
                 {BOOKING.fields.college}
                 <input name={FIELD_KEYS.college} required maxLength={200} autoComplete="organization" className={inputClass} />
