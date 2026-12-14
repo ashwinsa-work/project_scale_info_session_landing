@@ -13,6 +13,8 @@ import expressIcon from "./assets/apps/express.png";
 import illustratorIcon from "./assets/apps/illustrator.png";
 import photoshopIcon from "./assets/apps/photoshop.png";
 import premiereProIcon from "./assets/apps/premiere-pro.png";
+import discordIcon from "./assets/community/discord.svg";
+import whatsappIcon from "./assets/community/whatsapp.svg";
 import student from "./assets/student.png";
 
 /** Adobe's supplied app icons, by the app names in content.ts. */
@@ -169,6 +171,40 @@ function Points({ points }: { points: string[] }) {
   );
 }
 
+/** The Student engagement card's community links, each shown once its URL
+ *  is set in site-settings.json. */
+function Community() {
+  const { community } = INCLUDED.engagement;
+  const links = [
+    { href: settings.discordUrl, icon: discordIcon, label: community.discord, event: "discord" },
+    { href: settings.whatsappUrl, icon: whatsappIcon, label: community.whatsapp, event: "whatsapp" },
+  ].filter((l) => l.href);
+  if (!links.length) return null;
+  return (
+    <div className="mt-auto pt-6">
+      <h4 className="border-t border-line pt-5 text-sm font-bold text-ink">{community.title}</h4>
+      <p className="mt-2 text-sm text-muted">{community.body}</p>
+      <ul className="mt-4 flex gap-4">
+        {links.map((l) => (
+          <li key={l.label}>
+            <a
+              href={l.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={l.label}
+              title={l.label}
+              onClick={() => track("community_click", { platform: l.event, college_ref: attribution().ref })}
+              className="block rounded-lg transition hover:opacity-80"
+            >
+              <img src={l.icon} alt="" className="h-9 w-9" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 function Included() {
   const { software, certification, engagement } = INCLUDED;
   return (
@@ -194,6 +230,7 @@ function Included() {
           <Eyebrow>{engagement.eyebrow}</Eyebrow>
           <h3 className="mt-2 text-lg font-bold text-ink">{engagement.title}</h3>
           <Points points={engagement.points} />
+          <Community />
         </Card>
       </div>
     </section>

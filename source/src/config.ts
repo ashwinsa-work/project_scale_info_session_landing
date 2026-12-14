@@ -38,6 +38,11 @@ export interface SiteSettings {
   foundationCourseUrl: string;
   /** Month 2's live projects page; empty hides its link. */
   liveProjectsUrl: string;
+  /** The student community on Discord, in the Student engagement card;
+   *  empty hides its icon. */
+  discordUrl: string;
+  /** The student community on WhatsApp; empty hides its icon. */
+  whatsappUrl: string;
   /** Adobe logo in the header and footer, a picture next to index.html;
    *  empty shows the logo in the page's own assets. */
   logo: string;
@@ -71,6 +76,8 @@ const TEXT_KEYS = [
   "coursesUrl",
   "foundationCourseUrl",
   "liveProjectsUrl",
+  "discordUrl",
+  "whatsappUrl",
   "logo",
   "heroImage",
   "heroImageAlt",
@@ -89,6 +96,8 @@ export const settings: Settings = {
   coursesUrl: "",
   foundationCourseUrl: "",
   liveProjectsUrl: "",
+  discordUrl: "",
+  whatsappUrl: "",
   logo: "",
   heroImage: "",
   heroImageAlt: "",

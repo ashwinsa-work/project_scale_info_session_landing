@@ -43,6 +43,12 @@ export const INCLUDED = {
       "Deep product trainings by industry experts",
       "Free hands-on tutorials and digital badges via Adobe Learn",
     ],
+    community: {
+      title: "Join our global student community",
+      body: "Learn, create and connect with students across India and around the world. Get weekly challenges, workshop and event updates, and tips from Adobe experts and fellow creators.",
+      discord: "Discord",
+      whatsapp: "WhatsApp community",
+    },
   },
 };
 

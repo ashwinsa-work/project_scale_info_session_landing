@@ -34,6 +34,7 @@ on `dev`, then merge to `main`.
 | `years` | The year-of-study choices |
 | `activateUrl` | Where **Activate now** goes. Empty hides the button |
 | `coursesUrl`, `foundationCourseUrl` | The course links on the page |
+| `discordUrl`, `whatsappUrl` | The student community links under **Student engagement**. Empty hides that icon; both empty hide the community block |
 | `logo` | Replaces the Adobe logo in the header and footer, e.g. `media/adobe-logo.png`. Empty uses the logo built into the page |
 | `heroImage`, `heroImageAlt` | Replaces the banner picture, e.g. `media/banner.jpg`, and says what it shows. Empty uses the student picture built into the page |
 | `appIcons` | Replaces an app's icon in the Software card, e.g. `"Acrobat": "media/apps/acrobat.svg"`. Empty uses the icon built into the page |
@@ -73,6 +74,7 @@ If the host site sends a CSP, it needs these sources:
 |---|---|---|
 | `connect-src` | the CRM host | Sending bookings |
 | `connect-src` | `https://script.google.com`, `https://script.googleusercontent.com` | Which sessions are full (`availabilityUrl`) |
+| `connect-src` | `https://cloudflare-dns.com` | Checking a booking's email domain takes mail |
 | `script-src`, `frame-src` | `https://challenges.cloudflare.com` | Turnstile |
 | `script-src` | `https://www.googletagmanager.com` | Analytics |
 | `connect-src`, `img-src` | `https://*.google-analytics.com`, `https://*.analytics.google.com`, `https://www.googletagmanager.com` | Analytics |
